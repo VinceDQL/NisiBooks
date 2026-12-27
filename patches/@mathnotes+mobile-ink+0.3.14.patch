@@ -1,0 +1,25 @@
+diff --git a/node_modules/@mathnotes/mobile-ink/android/src/main/cpp/CMakeLists.txt b/node_modules/@mathnotes/mobile-ink/android/src/main/cpp/CMakeLists.txt
+index 045ac1f..5585002 100644
+--- a/node_modules/@mathnotes/mobile-ink/android/src/main/cpp/CMakeLists.txt
++++ b/node_modules/@mathnotes/mobile-ink/android/src/main/cpp/CMakeLists.txt
+@@ -10,7 +10,8 @@ set(NODE_MODULES_DIR ${NODE_MODULES_DIR})
+ # Skia paths from react-native-skia
+ set(SKIA_DIR "${NODE_MODULES_DIR}/@shopify/react-native-skia")
+ set(SKIA_INCLUDE_DIR "${SKIA_DIR}/cpp/skia")
+-set(SKIA_LIB_DIR "${SKIA_DIR}/libs/android/${ANDROID_ABI}")
++# Prebuilt skia libs moved to the react-native-skia-android npm package (skia >= 2.5)
++set(SKIA_LIB_DIR "${NODE_MODULES_DIR}/react-native-skia-android/libs/${ANDROID_ABI}")
+ 
+ # Shared C++ drawing engine from this package root.
+ set(NATIVE_DRAWING_CPP_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../../cpp")
+@@ -46,8 +47,9 @@ target_compile_definitions(mobileink PRIVATE MOBILE_INK_ANDROID_LAYER_TRAILER=1)
+ add_library(skia STATIC IMPORTED)
+ set_target_properties(skia PROPERTIES IMPORTED_LOCATION "${SKIA_LIB_DIR}/libskia.a")
+ 
++# pathops was merged out of its own archive; its symbols (Simplify/Op/SkOpBuilder) now live in libsvg.a
+ add_library(pathops STATIC IMPORTED)
+-set_target_properties(pathops PROPERTIES IMPORTED_LOCATION "${SKIA_LIB_DIR}/libpathops.a")
++set_target_properties(pathops PROPERTIES IMPORTED_LOCATION "${SKIA_LIB_DIR}/libsvg.a")
+ 
+ # Link libraries
+ target_link_libraries(
