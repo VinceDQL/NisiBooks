@@ -27,8 +27,9 @@ jobs:
 
       - name: Verify skia prebuilt libs present
         run: |
-          ls node_modules/react-native-skia-android/libs/arm64-v8a/libskia.a
-          grep -q "react-native-skia-android/libs" node_modules/@mathnotes/mobile-ink/android/src/main/cpp/CMakeLists.txt
+          # Verify @shopify/react-native-skia libs are present (used instead of react-native-skia-android)
+          ls node_modules/@shopify/react-native-skia/libs/android/arm64-v8a/libskia.a
+          grep -q "@shopify/react-native-skia/libs" node_modules/@mathnotes/mobile-ink/android/src/main/cpp/CMakeLists.txt
 
       - name: Decode signing keystore
         env:
