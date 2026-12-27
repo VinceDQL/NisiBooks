@@ -46,5 +46,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "overrides": {
+    "react-native-skia-android": "file:./temp-stub-react-native-skia-android"
   }
 }
