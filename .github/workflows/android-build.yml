@@ -49,9 +49,18 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           chmod +x gradlew
           set -o pipefail
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] && [ -z "$ANDROID_KEYSTORE_PASSWORD" ]; then
+            # No signing secrets configured: sign the release APK with the debug keystore
+            # so CI can still produce a installable artifact.
+            export ANDROID_KEYSTORE_PASSWORD=android
+            export ANDROID_KEY_ALIAS=androiddebugkey
+            export ANDROID_KEY_PASSWORD=android
+            cp app/debug.keystore app/release.keystore
+          fi
           ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee gradle-build.log
 
       - name: Upload Gradle reports on failure
