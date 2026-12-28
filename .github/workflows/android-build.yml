@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v5
 
@@ -69,6 +71,26 @@ jobs:
           name: gradle-failure-log
           path: android/gradle-build.log
           if-no-files-found: error
+
+      - name: Push failure log to ci-debug branch
+        if: failure()
+        run: |
+          {
+            echo "## Run ${GITHUB_RUN_NUMBER} — Gradle failure log"
+            echo
+            echo '```'
+            tail -n 400 android/gradle-build.log
+            echo '```'
+          } > failure.md
+          git config user.name "ci-debug"
+          git config user.email "ci-debug@users.noreply.github.com"
+          git fetch origin ci-debug || true
+          git checkout -B ci-debug origin/ci-debug 2>/dev/null || git checkout -B ci-debug
+          mkdir -p logs
+          cp failure.md "logs/run-${GITHUB_RUN_NUMBER}.md"
+          git add logs/
+          git commit -m "ci failure log: run ${GITHUB_RUN_NUMBER}"
+          git push origin ci-debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
