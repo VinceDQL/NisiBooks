@@ -50,7 +50,7 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee ../gradle-build.log
+          ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee gradle-build.log
 
       - name: Upload Gradle reports on failure
         if: failure()
@@ -68,7 +68,7 @@ jobs:
         with:
           name: gradle-failure-log
           path: android/gradle-build.log
-          if-no-files-found: ignore
+          if-no-files-found: error
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
