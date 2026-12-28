@@ -16,7 +16,7 @@ index 045ac1f..02d9bde 100644
  
  add_library(pathops STATIC IMPORTED)
 -set_target_properties(pathops PROPERTIES IMPORTED_LOCATION "${SKIA_LIB_DIR}/libpathops.a")
-+set_target_properties(pathops PROPERTIES IMPORTED_LOCATION "${SKIA_LIB_DIR}/libskia.a")
++set_target_properties(pathops PROPERTIES IMPORTED_LOCATION "${SKIA_LIB_DIR}/libsksg.a")
  
  # Link libraries
  target_link_libraries(
